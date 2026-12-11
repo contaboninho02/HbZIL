@@ -1,0 +1,546 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Hoverboard Brasil — Light Clean Modern
+ * Branco, cinzas sutis e azul de marca (#2563EB).
+ * Inspirado em Shopify / Apple / Stripe.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-lime: var(--neon-lime);
+  --color-brand-navy: var(--background);
+  --color-brand-blue: var(--neon-blue);
+  --color-brand-green: var(--neon-lime);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-hover: var(--brand-orange-hover);
+  --color-navy: var(--navy);
+  --color-checkout-green: var(--checkout-green);
+  --color-checkout-green-hover: var(--checkout-green-hover);
+  --color-seasonal-black: var(--seasonal-black);
+  --color-seasonal-foreground: var(--seasonal-foreground);
+  --color-seasonal-christmas: var(--seasonal-christmas);
+
+  --color-chart-1: var(--neon-blue);
+  --color-chart-2: var(--neon-cyan);
+  --color-chart-3: var(--neon-lime);
+  --color-chart-4: var(--muted-foreground);
+  --color-chart-5: var(--surface-elevated);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Fundos */
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+
+  --surface: #F5F7FA;
+  --surface-elevated: #FFFFFF;
+
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+
+  /* Azul de marca */
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #F5F7FA;
+  --secondary-foreground: #1A1A1A;
+
+  --muted: #F5F7FA;
+  --muted-foreground: #6B7280;
+
+  --accent: #2563EB;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #2563EB;
+
+  /* Compat: tokens "neon" remapeados para a paleta azul/verde sóbria */
+  --neon-blue: #2563EB;
+  --neon-cyan: #3B82F6;
+  --neon-lime: #16A34A;
+  --brand-orange: #EA5B0C;
+  --brand-orange-hover: #C94A05;
+  --navy: #0A1F44;
+  --checkout-green: #22C55E;
+  --checkout-green-hover: #16A34A;
+  --seasonal-black: #000000;
+  --seasonal-foreground: #FFFFFF;
+  --seasonal-christmas: #B91C1C;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #2563EB;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F5F7FA;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #2563EB;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+}
+
+/* === CONTAINER PADRÃO DO SITE (mais largo no desktop) === */
+@utility container-site {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1536px) {
+    padding-inline: 3rem;
+  }
+}
+
+
+/* === GRADIENTE DE MARCA (azul suave) === */
+@utility bg-gradient-neon {
+  background-image: linear-gradient(110deg, #2563EB 0%, #3B82F6 100%);
+}
+
+@utility text-gradient-neon {
+  background-image: linear-gradient(110deg, #1D4ED8 0%, #2563EB 60%, #3B82F6 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility border-gradient-neon {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(110deg, #2563EB, #3B82F6);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* === SOMBRAS LEVES (sem glow) === */
+@utility shadow-neon-blue {
+  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.25);
+}
+
+@utility shadow-neon-cyan {
+  box-shadow: 0 4px 14px -4px rgba(59, 130, 246, 0.2);
+}
+
+@utility shadow-card {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px -4px rgba(16, 24, 40, 0.08);
+}
+
+@utility shadow-float-video {
+  box-shadow: 0 20px 50px -20px rgba(16, 24, 40, 0.18);
+}
+
+@utility glow-brand {
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.4);
+}
+
+/* === CARDS === */
+@utility card-tech {
+  background: #F5F7FA;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
+}
+
+@utility card-tech-hover {
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #BFDBFE;
+    box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.18), 0 2px 6px rgba(16, 24, 40, 0.06);
+  }
+}
+
+/* === FUNDOS === */
+@utility bg-hero-mesh {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(37, 99, 235, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(59, 130, 246, 0.08), transparent 70%),
+    #FFFFFF;
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* === ANIMAÇÕES (sem glow) === */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes neon-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@utility animate-neon-flow {
+  background-size: 200% 200%;
+  animation: neon-flow 6s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@utility animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* BK Reviews */
+#bk-reviews-root,
+#bk-reviews-root > *,
+#bk-reviews-root [class*="bk-"] {
+  min-height: 0 !important;
+}
+#bk-reviews-root:empty {
+  display: none;
+}
+#reviews #bk-reviews-root,
+#reviews #bk-reviews-section,
+#reviews .bk-reviews {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+#reviews #bk-reviews-section > .tw-py-\[60px\],
+#reviews .bk-reviews .tw-py-\[60px\],
+#reviews .bk-reviews .tw-py-8,
+#reviews .bk-reviews .tw-mt-12,
+#reviews .bk-reviews .tw-mt-10,
+#reviews .bk-reviews .tw-mt-8,
+#reviews .bk-reviews .tw-mt-6 {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Flash offer raio — leve "shake" sem glow */
+@keyframes lightning-shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.1); }
+  40% { transform: rotate(8deg) scale(1.05); }
+  60% { transform: rotate(-4deg) scale(1.08); }
+}
+.animate-lightning {
+  animation: lightning-shake 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Flash offer — background animado */
+.flash-bar-bg {
+  background: linear-gradient(120deg, #EFF6FF 0%, #DBEAFE 40%, #EFF6FF 60%, #DBEAFE 100%);
+  background-size: 300% 300%;
+  animation: flash-bg-flow 6s ease-in-out infinite;
+}
+@keyframes flash-bg-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Shimmer sweep */
+.flash-shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: flash-sweep 3.5s ease-in-out infinite;
+}
+.flash-shimmer-dark {
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: flash-sweep 3.5s ease-in-out infinite;
+}
+@keyframes flash-sweep {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* Texto gradiente animado */
+@keyframes flash-text-slide {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.animate-flash-text {
+  animation: flash-text-slide 3s linear infinite;
+}
+
+/* Chama */
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  50% { transform: scale(1.15) rotate(3deg); opacity: 0.85; }
+}
+.animate-flame {
+  animation: flame-flicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Colons piscando */
+@keyframes colon-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.animate-colon {
+  animation: colon-blink 1s ease-in-out infinite;
+}
+
+/* Cell flip a cada troca de valor */
+@keyframes cell-flip {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+.animate-cell-flip {
+  animation: cell-flip 0.4s ease-out;
+  transform-origin: center;
+}
+
+/* Onda suave passando de célula em célula */
+@keyframes cell-wave {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  8% { transform: scale(1.06); box-shadow: 0 0 14px 2px rgba(37, 99, 235, 0.18); }
+  16% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+.animate-cell-wave {
+  animation: cell-wave 8s ease-in-out infinite;
+}
+
+/* Coleções — brilho percorrendo cantos/bordas no hover */
+.collection-corner-glow {
+  position: relative;
+  z-index: 0;
+}
+.collection-corner-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 1rem;
+  background: conic-gradient(from 0deg, transparent 0%, #60A5FA 25%, #2563EB 50%, #60A5FA 75%, transparent 100%);
+  animation: corner-spin 2.5s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+.collection-corner-glow:hover::before {
+  opacity: 1;
+}
+.collection-corner-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-surface);
+  z-index: -1;
+}
+@keyframes corner-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Badge de desconto — pulso sutil */
+@keyframes neon-breath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+}
+@utility animate-neon-breath {
+  animation: neon-breath 2.4s ease-in-out infinite;
+}
+
+@keyframes neon-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18); }
+}
+@utility animate-neon-pulse-red {
+  animation: neon-pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes cart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.4); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.animate-cart-pop {
+  animation: cart-pop 0.5s ease-out;
+}
+
+@keyframes checkout-glow {
+  0%, 100% { box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+  50% { box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35); }
+}
+.animate-checkout-glow {
+  animation: checkout-glow 2.4s ease-in-out infinite;
+}
+
+/* Faixa de selos de confiança deslizante */
+@keyframes trust-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+.animate-trust-marquee {
+  animation: trust-marquee 22s linear infinite;
+}
+.animate-trust-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Barra de avisos no topo (marquee infinito, 2x itens) */
+@keyframes topstrip-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.trust-marquee {
+  animation: topstrip-marquee 20s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee {
+    animation: none;
+  }
+}
+
+.trust-icon {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.group:hover .trust-icon {
+  transform: scale(1.08);
+}
+
+.social-neon {
+  transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.social-neon:hover {
+  transform: translateY(-2px);
+  background-color: #EFF6FF;
+}
+
+.logo-hover {
+  transition: transform 0.3s ease;
+}
+.logo-hover:hover {
+  transform: scale(1.03);
+}
+
+/* Marquee infinito de avaliações */
+@keyframes reviews-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-reviews-marquee {
+  animation: reviews-marquee 45s linear infinite;
+}
+.animate-reviews-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-reviews-marquee {
+    animation: none;
+  }
+}
