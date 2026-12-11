@@ -1,0 +1,473 @@
+[
+  {
+    "file": "public/media/autopropelidos.png",
+    "size": 2720146,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-10.png",
+    "size": 2592653,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-6-5.png",
+    "size": 2656312,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-8-5-v2.png",
+    "size": 2603946,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-8-5.png",
+    "size": 2665985,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-triciclo-v2.png",
+    "size": 2745598,
+    "referenced": false
+  },
+  {
+    "file": "public/media/aventura-triciclo.png",
+    "size": 2773800,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-10_polegadas-desktop.webp",
+    "size": 179944,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-10_polegadas-mobile.webp",
+    "size": 178902,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-6_5_polegadas-desktop.webp",
+    "size": 152916,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-6_5_polegadas-mobile.webp",
+    "size": 142066,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-8_5_polegadas-desktop.webp",
+    "size": 205868,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-8_5_polegadas-mobile.webp",
+    "size": 185006,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-triciclo_drift-desktop.webp",
+    "size": 156788,
+    "referenced": false
+  },
+  {
+    "file": "public/media/card-triciclo_drift-mobile.webp",
+    "size": 154166,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-10-v2.png",
+    "size": 1631276,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-10-v3.png",
+    "size": 1631276,
+    "referenced": true
+  },
+  {
+    "file": "public/media/colecao-10.png",
+    "size": 1560886,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-6-5-v2.png",
+    "size": 1608229,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-6-5-v3.png",
+    "size": 1534100,
+    "referenced": true
+  },
+  {
+    "file": "public/media/colecao-6-5.png",
+    "size": 1615314,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-8-5-v2.png",
+    "size": 1739001,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-8-5-v3.png",
+    "size": 1763443,
+    "referenced": true
+  },
+  {
+    "file": "public/media/colecao-8-5.png",
+    "size": 1756933,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-triciclo-v2.png",
+    "size": 1941953,
+    "referenced": false
+  },
+  {
+    "file": "public/media/colecao-triciclo-v3.png",
+    "size": 1924455,
+    "referenced": true
+  },
+  {
+    "file": "public/media/colecao-triciclo.png",
+    "size": 1934586,
+    "referenced": false
+  },
+  {
+    "file": "public/media/faixa-natal-ajuda.png",
+    "size": 218998,
+    "referenced": false
+  },
+  {
+    "file": "public/media/faixa-surpresa-historia.png",
+    "size": 154404,
+    "referenced": true
+  },
+  {
+    "file": "public/media/favicon.png",
+    "size": 1221315,
+    "referenced": true,
+    "substitute": "public/favicon.ico"
+  },
+  {
+    "file": "public/media/hb_oficial_1_desktop.png",
+    "size": 370888,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hb_oficial_1_mobile.png",
+    "size": 407928,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hb_oficial_2_desktop.png",
+    "size": 371156,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hb_oficial_2_mobile.png",
+    "size": 408096,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-aventura-brinquedos-2.png",
+    "size": 360942,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-aventura-brinquedos.png",
+    "size": 364990,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-bg-curves.png",
+    "size": 1088308,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-bg.png",
+    "size": 2036706,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-desktop-dia-criancas-new.png",
+    "size": 217410,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-desktop-dia-criancas.png",
+    "size": 220952,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-desktop.png",
+    "size": 1372443,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-dia-das-criancas.png",
+    "size": 2317772,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-loja-oficial-atualizado.png",
+    "size": 227414,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-loja-oficial-desktop.png",
+    "size": 241330,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-loja-oficial-final.png",
+    "size": 241330,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-loja-oficial.png",
+    "size": 227414,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-mobile.png",
+    "size": 2026696,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-new.png",
+    "size": 1299490,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-presente-final.png",
+    "size": 217410,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-ps5-natal.png",
+    "size": 266676,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-sorteio-ps5-gta6-v2.png",
+    "size": 250080,
+    "referenced": true
+  },
+  {
+    "file": "public/media/hero-sorteio-ps5-gta6.png",
+    "size": 234270,
+    "referenced": false
+  },
+  {
+    "file": "public/media/hero-triciclos-blackfriday.png",
+    "size": 244302,
+    "referenced": true
+  },
+  {
+    "file": "public/media/hero-video.mp4",
+    "size": 1494152,
+    "referenced": false
+  },
+  {
+    "file": "public/media/logo-hb-brasil.png",
+    "size": 261792,
+    "referenced": false
+  },
+  {
+    "file": "public/media/logo-hoverboard-badge.png",
+    "size": 1012017,
+    "referenced": true
+  },
+  {
+    "file": "public/media/logo-hoverboard-natal.png",
+    "size": 92892,
+    "referenced": true
+  },
+  {
+    "file": "public/media/logo-hoverboard-new.png",
+    "size": 53516,
+    "referenced": false
+  },
+  {
+    "file": "public/media/logo-hoverboard-oficial.png",
+    "size": 618096,
+    "referenced": false
+  },
+  {
+    "file": "public/media/logo-indiana.png",
+    "size": 1382194,
+    "referenced": false
+  },
+  {
+    "file": "public/media/logo.png",
+    "size": 294049,
+    "referenced": false
+  },
+  {
+    "file": "public/media/loja-fisica-hoverboard.mp4",
+    "size": 3432198,
+    "referenced": false
+  },
+  {
+    "file": "public/media/loja-fisica-hoverboard.png",
+    "size": 2146729,
+    "referenced": false
+  },
+  {
+    "file": "public/media/natal-aventura-10.png",
+    "size": 3024476,
+    "referenced": true
+  },
+  {
+    "file": "public/media/natal-aventura-6-5.png",
+    "size": 3054830,
+    "referenced": true
+  },
+  {
+    "file": "public/media/natal-aventura-8-5.png",
+    "size": 3060931,
+    "referenced": true
+  },
+  {
+    "file": "public/media/natal-aventura-autopropelidos.png",
+    "size": 3079096,
+    "referenced": true
+  },
+  {
+    "file": "public/media/natal-aventura-triciclo.png",
+    "size": 3119765,
+    "referenced": true
+  },
+  {
+    "file": "public/media/payments/elo.png",
+    "size": 5591,
+    "referenced": false
+  },
+  {
+    "file": "public/media/payments/mastercard.png",
+    "size": 5209,
+    "referenced": false
+  },
+  {
+    "file": "public/media/payments/pix.png",
+    "size": 5280,
+    "referenced": false
+  },
+  {
+    "file": "public/media/payments/visa.png",
+    "size": 4756,
+    "referenced": false
+  },
+  {
+    "file": "public/media/personagem-10-polegadas.png",
+    "size": 792108,
+    "referenced": false
+  },
+  {
+    "file": "public/media/personagem-6-5-polegadas.png",
+    "size": 803533,
+    "referenced": false
+  },
+  {
+    "file": "public/media/personagem-8-5-offroad.png",
+    "size": 931983,
+    "referenced": false
+  },
+  {
+    "file": "public/media/personagem-triciclo.png",
+    "size": 1218086,
+    "referenced": false
+  },
+  {
+    "file": "public/media/personagembuz.png",
+    "size": 2546097,
+    "referenced": false
+  },
+  {
+    "file": "public/media/popup-natal-desconto-v2.png",
+    "size": 2943885,
+    "referenced": true
+  },
+  {
+    "file": "public/media/promo-story5.png",
+    "size": 1523244,
+    "referenced": false
+  },
+  {
+    "file": "public/media/security/lets-encrypt.png",
+    "size": 38423,
+    "referenced": true
+  },
+  {
+    "file": "public/media/security/pagseguro.png",
+    "size": 18919,
+    "referenced": false
+  },
+  {
+    "file": "public/media/security/pci.png",
+    "size": 52150,
+    "referenced": true
+  },
+  {
+    "file": "public/media/security/vtex.png",
+    "size": 98275,
+    "referenced": true
+  },
+  {
+    "file": "public/media/selo-ajuda-faixa.png",
+    "size": 118066,
+    "referenced": false
+  },
+  {
+    "file": "public/media/selo-fita-presente.png",
+    "size": 97002,
+    "referenced": false
+  },
+  {
+    "file": "public/media/shipping/correios-v2.png",
+    "size": 12418,
+    "referenced": true
+  },
+  {
+    "file": "public/media/shipping/correios.png",
+    "size": 12418,
+    "referenced": false
+  },
+  {
+    "file": "public/media/shipping/jadlog-v2.png",
+    "size": 12119,
+    "referenced": true
+  },
+  {
+    "file": "public/media/shipping/jadlog.png",
+    "size": 12119,
+    "referenced": false
+  },
+  {
+    "file": "public/media/shipping/loggi-v2.png",
+    "size": 11354,
+    "referenced": true
+  },
+  {
+    "file": "public/media/shipping/loggi.png",
+    "size": 11354,
+    "referenced": false
+  },
+  {
+    "file": "public/media/sobre-nos-desktop.png",
+    "size": 1683455,
+    "referenced": false
+  },
+  {
+    "file": "public/media/sobre-nos-mobile.png",
+    "size": 1683455,
+    "referenced": false
+  },
+  {
+    "file": "public/media/sobre-nos.png",
+    "size": 1256807,
+    "referenced": false
+  }
+]

@@ -1,0 +1,17 @@
+- [x] Tornar a faixa superior móvel contínua e sem reinício visível
+- [x] Remover descrições da faixa de confiança no celular
+- [x] Renomear o modelo 8,5 para Off-Road em Escolha seu presente
+- [x] Trocar as quatro artes de “Qual aventura combina com você?” no desktop e mobile
+- [x] Adicionar a tag de verificação do Google ao site e confirmar que aparece no HTML
+- [x] Entregar manual independente do painel em tempo real para outra loja, sem expiração por inatividade
+- [ ] Incluir o triciclo e suas variantes nos sinais de catálogo para o Google Merchant
+- [x] Adicionar a coleção Autopropelidos e os dois novos produtos à página inicial
+- [x] Padronizar a coleção dos Autopropelidos e adicionar a descrição completa da Scooter X13
+- [x] Atualizar a X13 de Scooter para Bicicleta em nome, endereço e conteúdo
+- [x] Apontar a X13 para o endereço novo (com Bluetooth e Bateria de Lítio) e manter os antigos redirecionando
+- [x] Adicionar selo sazonal nos cards e produtos, com ativação e escolha Black Friday/Natal no painel
+
+- [x] Atualizar o checkout embutido e testar carrinho, URL limpa e mensagens
+- [ ] Instalar bridge opcional de anúncios quando o provedor servir JavaScript em /bridge.js (hoje retorna HTML)
+- [ ] Confirmar pedido e pagamento real no novo checkout após publicação (nenhuma cobrança de teste realizada)
+- [ ] Conferir com o provedor a consulta de configurações da loja no checkout, que retornou acesso negado durante teste (tela abriu; pedido real não verificado)

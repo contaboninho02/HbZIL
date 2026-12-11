@@ -1,0 +1,384 @@
+{% comment %}
+  SNIPPET DE CHECKOUT ULTRA-ROBUSTO - HB Brasil
+  Sistema Multi-Camada de Proteção + Captura GCLID/UTM
+  Gerado automaticamente pelo sistema
+  URL: https://hoverboardbrasil.com.br/checkout (checkout embutido no domínio da loja)
+{% endcomment %}
+
+<script>
+(function() {
+  'use strict';
+
+  const CHECKOUT_URL = 'https://hoverboardbrasil.com.br/checkout';
+  const STORE_ID = '6bfae24f-7714-44be-a42d-a580fddb62dd';
+  let isRedirecting = false;
+
+  console.log('[CHECKOUT] 🛡️ Sistema Multi-Camada Inicializando para HB Brasil');
+  console.log('[CHECKOUT] 📍 Checkout URL:', CHECKOUT_URL);
+  console.log('[CHECKOUT] 🏪 Store ID:', STORE_ID);
+
+  // 📊 CAPTURA DE GCLID/UTM - Salvar parâmetros de marketing em cookie
+  (function captureUTM(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var keys = ['gclid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'];
+      var data = {};
+      keys.forEach(function(k){ var v = params.get(k); if(v) data[k] = v; });
+      if(document.referrer && !document.referrer.includes(window.location.hostname)){
+        data['original_referrer'] = document.referrer;
+      }
+      if(Object.keys(data).length > 0){
+        document.cookie = '_checkout_utm=' + encodeURIComponent(JSON.stringify(data)) + ';path=/;max-age=3600;SameSite=Lax';
+        console.log('[CHECKOUT] 📊 UTM/GCLID salvos em cookie:', data);
+      }
+    } catch (e) {
+      console.warn('[CHECKOUT] ⚠️ Erro ao capturar parâmetros de marketing:', e);
+    }
+  })();
+
+  // 🔥 CAMADA 1: Interceptor de History API (com proteção try-catch)
+  try {
+    const originalPushState = history.pushState;
+    const originalReplaceState = history.replaceState;
+
+    history.pushState = function(state, title, url) {
+      if (url && url.includes('/checkout') && !url.includes('pagsegurocheckout.com') && !isRedirecting) {
+        console.log('[CHECKOUT] 🛑 CAMADA 1: Bloqueado pushState para', url);
+        redirectToCustomCheckout();
+        return;
+      }
+      return originalPushState.apply(this, arguments);
+    };
+
+    history.replaceState = function(state, title, url) {
+      if (url && url.includes('/checkout') && !url.includes('pagsegurocheckout.com') && !isRedirecting) {
+        console.log('[CHECKOUT] 🛑 CAMADA 1: Bloqueado replaceState para', url);
+        redirectToCustomCheckout();
+        return;
+      }
+      return originalReplaceState.apply(this, arguments);
+    };
+    console.log('[CHECKOUT] ✅ CAMADA 1: History API protegida');
+  } catch (e) {
+    console.warn('[CHECKOUT] ⚠️ CAMADA 1: Erro ao proteger History API:', e);
+  }
+
+  // 🔥 CAMADA 2: Sobrescrever window.Shopify.checkout (com proteção try-catch)
+  function blockShopifyCheckout() {
+    try {
+      if (window.Shopify) {
+        if (window.Shopify.checkout) {
+          window.Shopify.checkout = function() {
+            console.log('[CHECKOUT] 🛑 CAMADA 2: Bloqueado Shopify.checkout()');
+            redirectToCustomCheckout();
+          };
+        }
+        if (window.Shopify.onError) {
+          const originalOnError = window.Shopify.onError;
+          window.Shopify.onError = function() {
+            console.log('[CHECKOUT] 🛑 CAMADA 2: Interceptado Shopify.onError');
+            return originalOnError.apply(this, arguments);
+          };
+        }
+      }
+    } catch (e) {
+      console.warn('[CHECKOUT] ⚠️ CAMADA 2: Erro ao bloquear Shopify.checkout:', e);
+    }
+  }
+  blockShopifyCheckout();
+  setInterval(blockShopifyCheckout, 1000);
+
+  // 🔥 CAMADA 3: Função de redirecionamento central
+  async function redirectToCustomCheckout() {
+    if (isRedirecting) return;
+    isRedirecting = true;
+
+    console.log('[CHECKOUT] 🚀 Redirecionando para checkout customizado...');
+
+    try {
+      const response = await fetch('/cart.js');
+      const cart = await response.json();
+
+      if (cart.items && cart.items.length > 0) {
+        const cartItems = cart.items.map(function(item) {
+          return {
+            id: item.variant_id,
+            variant_id: item.variant_id,
+            quantity: item.quantity,
+            title: item.product_title,
+            variant_title: item.variant_title,
+            price: item.final_line_price ? (item.final_line_price / item.quantity / 100) : (item.price / 100),
+            image: item.image
+          };
+        });
+
+        const cartData = btoa(JSON.stringify(cartItems));
+        let redirectUrl = CHECKOUT_URL + '?cart=' + encodeURIComponent(cartData) + '&storeId=' + encodeURIComponent(STORE_ID);
+
+        // 📊 INCLUIR CUPOM DA SHOPIFY SE EXISTIR
+        const discountCodes = cart.cart_level_discount_applications || [];
+        const discountCode = discountCodes.length > 0 ? discountCodes[0].title : '';
+        if (discountCode) {
+          redirectUrl += '&shopify_discount=' + encodeURIComponent(discountCode);
+          console.log('[CHECKOUT] 🏷️ Cupom Shopify incluído:', discountCode);
+        }
+
+        // 📊 INCLUIR GCLID/UTM NA URL DE REDIRECIONAMENTO (leitura do cookie)
+        try {
+          var utmCookie = document.cookie.match(/_checkout_utm=([^;]+)/);
+          if (utmCookie) {
+            var utmData = JSON.parse(decodeURIComponent(utmCookie[1]));
+            Object.keys(utmData).forEach(function(k) {
+              redirectUrl += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(utmData[k]);
+            });
+            console.log('[CHECKOUT] 📊 UTM/GCLID anexados à URL:', utmData);
+          }
+        } catch(e) { console.warn('[CHECKOUT] ⚠️ Erro ao ler cookie UTM:', e); }
+
+        console.log('[CHECKOUT] ✅ Redirecionando com', cart.items.length, 'produtos');
+        window.location.href = redirectUrl;
+      } else {
+        console.warn('[CHECKOUT] ⚠️ Carrinho vazio!');
+        isRedirecting = false;
+      }
+    } catch (error) {
+      console.error('[CHECKOUT] ❌ Erro ao buscar carrinho:', error);
+      isRedirecting = false;
+    }
+  }
+
+  // 🔥 CAMADA 4: Proteção de elementos individuais
+  function protectElement(element) {
+    try {
+      if (element.tagName === 'A') {
+        const href = element.getAttribute('href');
+        if (href && href.includes('/checkout') && !href.includes('pagsegurocheckout.com')) {
+          element.setAttribute('data-original-href', href);
+          element.removeAttribute('href');
+          element.style.cursor = 'pointer';
+
+          Object.defineProperty(element, 'href', {
+            get: function() {
+              return this.getAttribute('data-original-href') || 'javascript:void(0)';
+            },
+            set: function(value) {
+              if (value && value.includes('/checkout') && !value.includes('pagsegurocheckout.com')) {
+                console.log('[CHECKOUT] 🛑 CAMADA 4: Bloqueado mudança de href para', value);
+                this.setAttribute('data-original-href', value);
+                this.removeAttribute('href');
+                return;
+              }
+              this.setAttribute('href', value);
+            }
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('[CHECKOUT] ⚠️ CAMADA 4: Erro ao proteger elemento:', e);
+    }
+  }
+
+  // 🔥 CAMADA 5: Interceptor de botões de checkout
+  function interceptCheckoutButtons() {
+    try {
+      const buttons = document.querySelectorAll('a[href*="/checkout"], button[name="checkout"], button[type="submit"], input[type="submit"], [data-testid*="checkout"], .shopify-payment-button, [class*="checkout"], button, a');
+
+      buttons.forEach(function(element) {
+        const text = (element.textContent || '').toLowerCase();
+        const value = (element.getAttribute('value') || '').toLowerCase();
+        const href = element.getAttribute('href') || '';
+
+        if (
+          href.includes('/checkout') ||
+          text.includes('finalizar') ||
+          text.includes('checkout') ||
+          text.includes('comprar agora') ||
+          value.includes('checkout')
+        ) {
+          protectElement(element);
+
+          const oldListener = element._checkoutListener;
+          if (oldListener) {
+            element.removeEventListener('click', oldListener, true);
+          }
+
+          const newListener = function(e) {
+            const target = e.target.closest('a, button, [role="button"], input[type="submit"]');
+            const targetHref = target?.getAttribute('href') || target?.getAttribute('data-original-href') || '';
+            const targetText = (target?.textContent || '').toLowerCase();
+            const targetValue = (target?.getAttribute('value') || '').toLowerCase();
+
+            if (targetHref.includes('/checkout') ||
+                targetText.includes('finalizar') ||
+                targetText.includes('checkout') ||
+                targetText.includes('comprar agora') ||
+                targetValue.includes('checkout')) {
+
+              e.preventDefault();
+              e.stopPropagation();
+              e.stopImmediatePropagation();
+
+              console.log('[CHECKOUT] 🎯 CAMADA 5: Clique interceptado em botão');
+              redirectToCustomCheckout();
+              return false;
+            }
+          };
+
+          element._checkoutListener = newListener;
+          element.addEventListener('click', newListener, true);
+          element.setAttribute('data-checkout-intercepted', 'true');
+        }
+      });
+    } catch (e) {
+      console.warn('[CHECKOUT] ⚠️ CAMADA 5: Erro ao interceptar botões:', e);
+    }
+  }
+
+  // 🔥 CAMADA 6: Interceptor global de cliques (FORTALECIDO com capture + passive: false)
+  try {
+    document.addEventListener('click', async function(e) {
+      const target = e.target.closest('a, button, [role="button"], input[type="submit"], form button');
+      if (!target) return;
+
+      const href = target.getAttribute('href') || target.getAttribute('data-original-href') || '';
+      const text = (target.textContent || target.value || '').toLowerCase();
+      const form = target.closest('form');
+      const formAction = form?.getAttribute('action') || '';
+      const value = (target.getAttribute('value') || '').toLowerCase();
+
+      const isCheckoutAction =
+        href.includes('/checkout') ||
+        formAction.includes('/checkout') ||
+        text.includes('finalizar') ||
+        text.includes('checkout') ||
+        text.includes('comprar agora') ||
+        value.includes('checkout') ||
+        target.name === 'checkout' ||
+        target.classList.contains('shopify-payment-button__button') ||
+        target.classList.contains('shopify-payment-button');
+
+      if (isCheckoutAction && !href.includes('pagsegurocheckout.com') && !formAction.includes('pagsegurocheckout.com')) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        console.log('[CHECKOUT] 🎯 CAMADA 6: Clique global interceptado! Redirecionando...');
+
+        if (!isRedirecting) {
+          await redirectToCustomCheckout();
+        }
+
+        return false;
+      }
+    }, {
+      capture: true,
+      passive: false
+    });
+    console.log('[CHECKOUT] ✅ CAMADA 6: Event listener global ativado (capture + passive:false)');
+  } catch (e) {
+    console.warn('[CHECKOUT] ⚠️ CAMADA 6: Erro ao adicionar listener global:', e);
+  }
+
+  // 🔥 CAMADA 7: Interceptor de formulários
+  try {
+    document.addEventListener('submit', async function(e) {
+      const form = e.target;
+      const action = form.getAttribute('action') || '';
+
+      if (action.includes('/checkout') && !action.includes('pagsegurocheckout.com')) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        console.log('[CHECKOUT] 🛑 CAMADA 7: Formulário de checkout bloqueado!');
+
+        if (!isRedirecting) {
+          await redirectToCustomCheckout();
+        }
+
+        return false;
+      }
+    }, {
+      capture: true,
+      passive: false
+    });
+    console.log('[CHECKOUT] ✅ CAMADA 7: Interceptor de formulários ativado');
+  } catch (e) {
+    console.warn('[CHECKOUT] ⚠️ CAMADA 7: Erro ao interceptar formulários:', e);
+  }
+
+  // 🔥 CAMADA EXTRA: Mutation Observer Ultra-Agressivo
+  try {
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        mutation.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) {
+            if (node.tagName === 'A') protectElement(node);
+            interceptCheckoutButtons();
+          }
+        });
+
+        if (mutation.type === 'attributes' && mutation.attributeName === 'href') {
+          protectElement(mutation.target);
+        }
+      });
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['href', 'class']
+    });
+    console.log('[CHECKOUT] ✅ Mutation Observer ativado');
+  } catch (e) {
+    console.warn('[CHECKOUT] ⚠️ Erro ao ativar Mutation Observer:', e);
+  }
+
+  // Inicialização
+  function initialize() {
+    blockShopifyCheckout();
+    interceptCheckoutButtons();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize);
+  } else {
+    initialize();
+  }
+
+  setTimeout(initialize, 100);
+  setTimeout(initialize, 250);
+  setTimeout(initialize, 500);
+  setTimeout(initialize, 1000);
+  setTimeout(initialize, 2000);
+
+  setInterval(initialize, 100);
+
+  // Função de debug melhorada
+  window.checkoutInterceptorStatus = function() {
+    console.log('[CHECKOUT] 📊 === STATUS DO SISTEMA ===');
+    console.log('✅ Sistema inicializado:', !!CHECKOUT_URL);
+    console.log('🏪 Store ID:', STORE_ID);
+    console.log('🔗 Checkout URL:', CHECKOUT_URL);
+    console.log('🔄 Redirecionando:', isRedirecting);
+
+    var buttons = document.querySelectorAll('[data-checkout-intercepted="true"]');
+    console.log('🎯 Botões protegidos:', buttons.length);
+
+    buttons.forEach(function(btn, i) {
+      var text = (btn.textContent || '').trim().substring(0, 30) || '[sem texto]';
+      console.log('  ' + (i + 1) + '. "' + text + '" - Listener: ' + !!btn._checkoutListener);
+    });
+
+    console.log('[CHECKOUT] 💡 Proteções ativas:');
+    console.log('- CAMADA 1: History API:', typeof history.pushState === 'function');
+    console.log('- CAMADA 2: Shopify override:', typeof window.Shopify?.checkout === 'function');
+    console.log('- CAMADA 6: Event listeners:', 'ativos (capture phase)');
+    console.log('- CAMADA 7: Form interceptor:', 'ativo');
+  };
+
+  console.log('[CHECKOUT] 💡 Digite checkoutInterceptorStatus() no console para ver status');
+  console.log('[CHECKOUT] 🛡️ Sistema com 7 Camadas de Proteção ATIVADO!');
+})();
+</script>
