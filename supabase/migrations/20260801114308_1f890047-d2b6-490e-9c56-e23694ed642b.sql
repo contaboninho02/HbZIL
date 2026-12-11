@@ -1,0 +1,1 @@
+DELETE FROM public.chat_messages WHERE conversation_id = 'd847acf2-740e-4665-8a9b-273ee6d0ca16'; DELETE FROM public.chat_pending_replies WHERE conversation_id = 'd847acf2-740e-4665-8a9b-273ee6d0ca16'; DELETE FROM public.chat_conversations WHERE id = 'd847acf2-740e-4665-8a9b-273ee6d0ca16';

@@ -1,0 +1,1 @@
+UPDATE public.chat_messages SET content = replace(replace(content, '—', '-'), '–', '-') WHERE content LIKE '%—%' OR content LIKE '%–%';

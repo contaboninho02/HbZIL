@@ -1,0 +1,1 @@
+ALTER TABLE public.site_sessions ADD COLUMN IF NOT EXISTS device text;

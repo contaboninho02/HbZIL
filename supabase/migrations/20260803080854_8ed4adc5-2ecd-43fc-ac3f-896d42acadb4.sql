@@ -1,0 +1,2 @@
+ALTER TABLE public.chat_pending_replies DROP CONSTRAINT chat_pending_replies_kind_check;
+ALTER TABLE public.chat_pending_replies ADD CONSTRAINT chat_pending_replies_kind_check CHECK (kind = ANY (ARRAY['join'::text, 'reply'::text, 'order_lookup_ok'::text, 'order_lookup_fail'::text]));

@@ -1,0 +1,1 @@
+ALTER TABLE public.chat_pending_replies ADD COLUMN IF NOT EXISTS payload jsonb;
